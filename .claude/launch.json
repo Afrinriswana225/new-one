@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dev",
+      "runtimeExecutable": "/Users/thamemansari/.nvm/versions/node/v22.23.1/bin/node",
+      "runtimeArgs": ["/Users/thamemansari/Desktop/Test/node_modules/vite/bin/vite.js"],
+      "port": 5173,
+      "autoPort": true
+    }
+  ]
+}

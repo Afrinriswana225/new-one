@@ -1,0 +1,369 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@300..700&family=Outfit:wght@300..800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   DESIGN TOKENS — Dark-first. Light is opt-in.
+   ============================================================ */
+:root {
+  --bg-primary:    #020817;
+  --bg-secondary:  #060F26;
+  --bg-tertiary:   #091533;
+  --text-primary:  #FFFFFF;
+  --text-body:     #94A3C8;
+  --border-glass:  rgba(56, 189, 248, 0.15);
+  --border-hover:  rgba(56, 189, 248, 0.55);
+  --glow:          rgba(56, 189, 248, 0.40);
+  --glow-strong:   rgba(56, 189, 248, 0.70);
+  --accent:        #2563EB;
+  --accent-light:  #38BDF8;
+  --accent-mid:    #60A5FA;
+}
+
+html.light {
+  --bg-primary:    #F8FAFF;
+  --bg-secondary:  #EEF2FF;
+  --bg-tertiary:   #E2E8F8;
+  --text-primary:  #060F26;
+  --text-body:     #374769;
+  --border-glass:  rgba(37, 99, 235, 0.20);
+  --border-hover:  rgba(37, 99, 235, 0.60);
+  --glow:          rgba(37, 99, 235, 0.20);
+  --glow-strong:   rgba(37, 99, 235, 0.50);
+  --accent:        #1D4ED8;
+  --accent-light:  #2563EB;
+  --accent-mid:    #3B82F6;
+}
+
+/* ============================================================
+   BASE RESET
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  transition:
+    background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: none;
+}
+
+@media (max-width: 768px), (hover: none) {
+  body { cursor: auto; }
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.30);
+  color: #ffffff;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #2563EB, #38BDF8);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #38BDF8, #7C3AED);
+}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+.font-display  { font-family: 'Space Grotesk', sans-serif; }
+.font-outfit   { font-family: 'Outfit', sans-serif; }
+.text-body-muted { color: var(--text-body); }
+
+/* ============================================================
+   GLASS MORPHISM
+   ============================================================ */
+.glass-card {
+  background: color-mix(in srgb, var(--bg-secondary) 50%, transparent);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid var(--border-glass);
+  transition:
+    border-color 0.4s ease,
+    box-shadow   0.4s ease,
+    transform    0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 0 50px var(--glow), 0 8px 40px rgba(0,0,0,0.45);
+}
+
+.glass-panel {
+  background: color-mix(in srgb, var(--bg-secondary) 65%, transparent);
+  backdrop-filter: blur(28px) saturate(1.6);
+  -webkit-backdrop-filter: blur(28px) saturate(1.6);
+  border: 1px solid var(--border-glass);
+}
+
+.glass-premium {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--bg-tertiary) 60%, transparent),
+    color-mix(in srgb, var(--bg-secondary) 40%, transparent)
+  );
+  backdrop-filter: blur(32px) saturate(1.8);
+  -webkit-backdrop-filter: blur(32px) saturate(1.8);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow:
+    0 0 0 1px rgba(56,189,248,0.08) inset,
+    0 8px 48px rgba(0,0,0,0.55);
+}
+
+/* ============================================================
+   GRADIENT TEXT
+   ============================================================ */
+.gradient-text {
+  background: linear-gradient(
+    110deg,
+    #FFFFFF  0%,
+    #93C5FD  30%,
+    #38BDF8  55%,
+    #7C3AED  80%,
+    #FFFFFF  100%
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-sweep 9s ease infinite;
+}
+
+.gradient-text-2 {
+  background: linear-gradient(90deg, var(--accent-light), var(--accent-mid), #a78bfa);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-sweep 6s ease infinite;
+}
+
+@keyframes gradient-sweep {
+  0%, 100% { background-position: 0%   50%; }
+  50%       { background-position: 100% 50%; }
+}
+
+/* ============================================================
+   SECTION HEADING
+   ============================================================ */
+.section-heading {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.0;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn-solid {
+  background: linear-gradient(90deg, #2563EB 0%, #38BDF8 60%, #60A5FA 100%);
+  background-size: 200% 100%;
+  background-position: left;
+  color: #ffffff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition:
+    background-position 0.5s ease,
+    box-shadow 0.35s ease,
+    transform  0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    filter     0.35s ease;
+  box-shadow: 0 4px 24px rgba(37, 99, 235, 0.30);
+}
+.btn-solid:hover {
+  background-position: right;
+  box-shadow: 0 0 48px rgba(56, 189, 248, 0.65), 0 4px 24px rgba(37, 99, 235, 0.45);
+  filter: brightness(1.08);
+}
+
+.btn-outline {
+  background: color-mix(in srgb, var(--bg-secondary) 35%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--text-primary);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  transition:
+    border-color 0.35s ease,
+    box-shadow   0.35s ease,
+    background   0.35s ease;
+}
+.btn-outline:hover {
+  border-color: var(--accent-light);
+  box-shadow: 0 0 36px rgba(56, 189, 248, 0.30);
+  background: color-mix(in srgb, var(--bg-secondary) 55%, transparent);
+}
+
+/* ============================================================
+   PILLS / TAGS
+   ============================================================ */
+.pill {
+  border: 1px solid rgba(56, 189, 248, 0.30);
+  color: var(--accent-light);
+  background: rgba(56, 189, 248, 0.06);
+  font-size: 0.70rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+.pill:hover {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.65);
+  color: #ffffff;
+}
+
+/* ============================================================
+   CUSTOM CURSOR
+   ============================================================ */
+.cursor-dot {
+  position: fixed;
+  top: 0; left: 0;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0; left: 0;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(56, 189, 248, 0.55);
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition:
+    width  0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease,
+    opacity 0.28s ease;
+}
+
+/* ============================================================
+   BACKGROUNDS
+   ============================================================ */
+.dot-grid-bg {
+  background-image: radial-gradient(circle, rgba(56, 189, 248, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.noise-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.030;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.section-glow {
+  background: radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.10) 0%, transparent 60%);
+}
+
+.section-glow-purple {
+  background: radial-gradient(ellipse at 50% 0%, rgba(124, 58, 237, 0.08) 0%, transparent 60%);
+}
+
+/* ============================================================
+   GRADIENT BORDER
+   ============================================================ */
+.gradient-border {
+  position: relative;
+  border-radius: 18px;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(37,  99, 235, 0.60),
+    rgba(56, 189, 248, 0.55),
+    rgba(124, 58, 237, 0.40),
+    rgba(37,  99, 235, 0.15)
+  );
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  padding: 1px;
+  pointer-events: none;
+}
+
+/* ============================================================
+   GLOW TEXT
+   ============================================================ */
+.glow-text {
+  text-shadow:
+    0 0 24px rgba(56, 189, 248, 0.70),
+    0 0 50px rgba(56, 189, 248, 0.35);
+}
+
+/* ============================================================
+   TIMELINE
+   ============================================================ */
+.timeline-line {
+  background: linear-gradient(180deg, #2563EB 0%, #38BDF8 50%, #7C3AED 100%);
+}
+
+/* ============================================================
+   SHIMMER
+   ============================================================ */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.02) 25%,
+    rgba(56,189,248,0.07) 50%,
+    rgba(255,255,255,0.02) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.5s ease infinite;
+}
+
+/* ============================================================
+   UTILITY TOKENS
+   ============================================================ */
+.text-electric-light { color: var(--accent-light); }
+.text-electric       { color: var(--accent); }
+.text-accent-mid     { color: var(--accent-mid); }
+
+.accent-line {
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  box-shadow: 0 0 12px var(--glow);
+}
+
+.hover-lift {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.40), 0 0 40px var(--glow);
+}
