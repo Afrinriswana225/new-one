@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { projects } from '../data/content'
+import { usePortfolioDataContext } from '../context/PortfolioDataContext'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
 import ProjectCard from '../components/ProjectCard'
 import ProjectModal from '../components/ProjectModal'
 
 export default function Projects() {
+  const { projects } = usePortfolioDataContext()
   const [activeProject, setActiveProject] = useState(null)
 
   return (

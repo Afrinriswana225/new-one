@@ -1,7 +1,8 @@
 import { Suspense, lazy, useState } from 'react'
 import { motion } from 'framer-motion'
-import { profile } from '../data/content'
+import { usePortfolioDataContext } from '../context/PortfolioDataContext'
 import { useIsMobile } from '../hooks/useIsMobile'
+import { supabase } from '../lib/supabase'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
 import FloatingLabelInput from '../components/FloatingLabelInput'
@@ -11,16 +12,39 @@ import MagneticButton from '../components/MagneticButton'
 const ParticleField = lazy(() => import('../three/ParticleField'))
 
 export default function Contact() {
+  const { profile } = usePortfolioDataContext()
   const isMobile = useIsMobile()
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState(null)
 
   const handleChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    // Placeholder submit handler — wire up to a real endpoint / service.
-    setSubmitted(true)
+    setSubmitting(true)
+    setSubmitError(null)
+
+    try {
+      const { error } = await supabase.from('contact_messages').insert([
+        {
+          name:    form.name.trim(),
+          email:   form.email.trim(),
+          message: form.message.trim(),
+        },
+      ])
+
+      if (error) throw error
+
+      setSubmitted(true)
+      setForm({ name: '', email: '', message: '' })
+    } catch (err) {
+      console.error('[Contact] Failed to send message:', err)
+      setSubmitError('Something went wrong. Please try emailing directly.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -47,24 +71,25 @@ export default function Contact() {
               I'd love to hear from you.]
             </p>
             <a
-              href={`mailto:${profile.email}`}
+              href={`mailto:${profile?.email}`}
               data-cursor-hover
               className="font-display text-lg text-electric-light hover:text-white transition-colors"
             >
-              {profile.email}
+              {profile?.email}
             </a>
             <SocialIcons />
           </Reveal>
 
           <Reveal delay={0.2} className="md:col-span-3">
             <form onSubmit={handleSubmit} className="glass-panel rounded-2xl p-8 flex flex-col gap-6">
-              <FloatingLabelInput label="Your Name" name="name" value={form.name} onChange={handleChange} />
+              <FloatingLabelInput label="Your Name" name="name" value={form.name} onChange={handleChange} required />
               <FloatingLabelInput
                 label="Your Email"
                 name="email"
                 type="email"
                 value={form.email}
                 onChange={handleChange}
+                required
               />
               <FloatingLabelInput
                 label="Your Message"
@@ -72,10 +97,16 @@ export default function Contact() {
                 as="textarea"
                 value={form.message}
                 onChange={handleChange}
+                required
               />
 
-              <MagneticButton type="submit" variant="solid" className="self-start">
-                {submitted ? 'Sent ✓' : 'Send Message'}
+              <MagneticButton
+                type="submit"
+                variant="solid"
+                className="self-start"
+                disabled={submitting}
+              >
+                {submitting ? 'Sending…' : submitted ? 'Sent ✓' : 'Send Message'}
               </MagneticButton>
 
               {submitted && (
@@ -85,6 +116,16 @@ export default function Contact() {
                   className="text-sm text-electric-light"
                 >
                   Thanks for reaching out — I'll get back to you shortly.
+                </motion.p>
+              )}
+
+              {submitError && (
+                <motion.p
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  className="text-sm text-red-400"
+                >
+                  {submitError}
                 </motion.p>
               )}
             </form>

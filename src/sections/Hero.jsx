@@ -1,6 +1,6 @@
 import { Suspense, lazy } from 'react'
 import { motion } from 'framer-motion'
-import { profile } from '../data/content'
+import { usePortfolioDataContext } from '../context/PortfolioDataContext'
 import { useTypewriter } from '../hooks/useTypewriter'
 import { useIsMobile } from '../hooks/useIsMobile'
 import MagneticButton from '../components/MagneticButton'
@@ -9,7 +9,8 @@ import HeroFallback from '../components/HeroFallback'
 const HeroScene = lazy(() => import('../three/HeroScene'))
 
 export default function Hero() {
-  const typedTitle = useTypewriter(profile.titles)
+  const { profile } = usePortfolioDataContext()
+  const typedTitle = useTypewriter(profile?.titles ?? [])
   const isMobile = useIsMobile()
 
   return (
@@ -78,7 +79,7 @@ export default function Hero() {
             transition={{ duration: 0.95, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl leading-[0.92] gradient-text"
           >
-            {profile.name}
+            {profile?.name}
           </motion.h1>
 
           {/* Typewriter role */}
@@ -102,7 +103,7 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.85 }}
             className="text-body-muted text-base md:text-lg max-w-lg leading-relaxed"
           >
-            {profile.bio}
+            {profile?.bio}
           </motion.p>
 
           {/* CTA buttons */}
@@ -123,7 +124,7 @@ export default function Hero() {
             >
               View Projects
             </MagneticButton>
-            <MagneticButton as="a" href={profile.resumeUrl} variant="outline" download>
+            <MagneticButton as="a" href={profile?.resumeUrl ?? '/resume.pdf'} variant="outline" download>
               Download Resume
             </MagneticButton>
           </motion.div>

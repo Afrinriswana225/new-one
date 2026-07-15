@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react'
-import { profile, stats } from '../data/content'
+import { usePortfolioDataContext } from '../context/PortfolioDataContext'
 import { useIsMobile } from '../hooks/useIsMobile'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
@@ -8,6 +8,7 @@ import StatCounter from '../components/StatCounter'
 const TechSphere = lazy(() => import('../three/TechSphere'))
 
 export default function About() {
+  const { profile, stats } = usePortfolioDataContext()
   const isMobile = useIsMobile()
 
   return (
@@ -22,9 +23,9 @@ export default function About() {
         {/* Asymmetric split: bio takes 6 cols, orbiting sphere takes 6 offset right */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
           <Reveal delay={0.1} className="md:col-span-6 flex flex-col gap-8">
-            <p className="text-body-muted text-lg leading-relaxed">{profile.bio}</p>
+            <p className="text-body-muted text-lg leading-relaxed">{profile?.bio}</p>
             <p className="text-body-muted text-base leading-relaxed">
-              [Based in {profile.location}. Available for select freelance engagements and
+              [Based in {profile?.location}. Available for select freelance engagements and
               full-time roles where craft and performance are non-negotiable.]
             </p>
 
@@ -52,4 +53,3 @@ export default function About() {
     </section>
   )
 }
-

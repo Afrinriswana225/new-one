@@ -1,10 +1,11 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { experience } from '../data/content'
+import { usePortfolioDataContext } from '../context/PortfolioDataContext'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
 
 export default function Experience() {
+  const { experience } = usePortfolioDataContext()
   const containerRef = useRef(null)
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -55,4 +56,3 @@ export default function Experience() {
     </section>
   )
 }
-

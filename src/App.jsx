@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ThemeProvider } from './context/ThemeContext'
+import { PortfolioDataProvider } from './context/PortfolioDataContext'
 import Preloader from './components/Preloader'
 import CustomCursor from './components/CustomCursor'
 import Navbar from './components/Navbar'
@@ -16,27 +17,30 @@ function App() {
 
   return (
     <ThemeProvider>
-      <Preloader onComplete={() => setLoaded(true)} />
-      <CustomCursor />
+      {/* PortfolioDataProvider fetches all Supabase data once at mount */}
+      <PortfolioDataProvider>
+        <Preloader onComplete={() => setLoaded(true)} />
+        <CustomCursor />
 
-      {/* Faint grain overlay adds a premium, tactile texture across the whole page */}
-      <div className="noise-overlay" />
+        {/* Faint grain overlay adds a premium, tactile texture across the whole page */}
+        <div className="noise-overlay" />
 
-      <div
-        className="relative transition-opacity duration-700"
-        style={{ opacity: loaded ? 1 : 0 }}
-      >
-        <Navbar />
-        <main>
-          <Hero />
-          <About />
-          <Skills />
-          <Projects />
-          <Experience />
-          <Contact />
-        </main>
-        <Footer />
-      </div>
+        <div
+          className="relative transition-opacity duration-700"
+          style={{ opacity: loaded ? 1 : 0 }}
+        >
+          <Navbar />
+          <main>
+            <Hero />
+            <About />
+            <Skills />
+            <Projects />
+            <Experience />
+            <Contact />
+          </main>
+          <Footer />
+        </div>
+      </PortfolioDataProvider>
     </ThemeProvider>
   )
 }

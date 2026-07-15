@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react'
-import { skillGroups, orbitIcons } from '../data/content'
+import { usePortfolioDataContext } from '../context/PortfolioDataContext'
 import { useIsMobile } from '../hooks/useIsMobile'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
@@ -8,6 +8,7 @@ import ProgressBar from '../components/ProgressBar'
 const SkillsRing = lazy(() => import('../three/SkillsRing'))
 
 export default function Skills() {
+  const { skillGroups, orbitIcons } = usePortfolioDataContext()
   const isMobile = useIsMobile()
 
   return (
