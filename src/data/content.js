@@ -16,7 +16,7 @@ export const profile = {
 
   bio: `I am a B.Sc. Computer Science graduate with knowledge of HTML5, CSS3, JavaScript, Python, SQL, UI/UX Design, and Web Development. I enjoy building responsive, user-friendly websites and learning modern technologies. I am passionate about creating clean, attractive interfaces and solving real-world problems through software development. I am currently looking for opportunities as a Frontend Developer, Web Developer, or Software Developer.`,
 
-  resumeUrl: '/resume.pdf',
+  resumeUrl: 'https://redekfpzbqdlhhcsnxpi.supabase.co/storage/v1/object/public/Resune/RIS%20M.pdf',
 
   email: 'afrinriswana225@gmail.com',
 

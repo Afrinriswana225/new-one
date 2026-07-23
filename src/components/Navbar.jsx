@@ -43,7 +43,7 @@ export default function Navbar() {
           data-cursor-hover
           className="font-display text-lg tracking-wide text-[color:var(--text-primary)]"
         >
-          [YN]<span className="text-electric-light">.</span>
+          Afrin Riswana M<span className="text-electric-light">.</span>
         </a>
 
         <ul className="hidden md:flex items-center gap-10">

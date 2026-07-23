@@ -37,7 +37,7 @@ insert into public.stats (label, value, suffix, sort_order) values
 insert into public.socials (name, url, icon, sort_order) values
   ('GitHub',   'https://github.com/Afrinriswana225',   'github',   1),
   ('LinkedIn', 'https://www.linkedin.com/in/afrin-riswana', 'linkedin', 2);
-
+ 
 -- ----------------------
 -- SKILL GROUPS + SKILLS
 -- ----------------------
